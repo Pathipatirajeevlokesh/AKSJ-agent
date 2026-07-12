@@ -9,6 +9,7 @@ from app.core.exceptions import register_exception_handlers
 from app.db.session import close_db_connections
 from app.middleware.request_context import RequestContextMiddleware
 from app.utils.logging import configure_logging
+from app.websocket.router import router as websocket_router
 
 
 @asynccontextmanager
@@ -40,3 +41,4 @@ app.add_middleware(
 
 register_exception_handlers(app)
 app.include_router(api_router)
+app.include_router(websocket_router)
